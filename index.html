@@ -3,72 +3,92 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>NORTHERN INTERCEPT // Reflex Lock — Bryce Flett</title>
+<title>NORTHERN INTERCEPT // Bryce Flett — Sandy Lake FN</title>
 <style>
   * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
   body {
-    margin: 0; background: #09060e; color: #f3e8ff;
+    margin: 0; background: #04080d; color: #e2f8f5;
     font-family: 'Courier New', monospace;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     min-height: 100vh; padding: 12px; overflow: hidden;
   }
   #rig {
-    width: 100%; max-width: 440px; background: #130c1f;
-    border: 2px solid #3b1d66; border-radius: 16px; padding: 14px;
-    box-shadow: 0 0 40px rgba(168, 85, 247, 0.18);
+    width: 100%; max-width: 440px;
+    background: linear-gradient(180deg, #091722 0%, #060d14 100%);
+    border: 2px solid #134e4a; border-radius: 18px; padding: 14px;
+    box-shadow: 0 0 45px rgba(20, 184, 166, 0.2);
   }
-  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-  .title { font-weight: bold; font-size: 16px; color: #c084fc; }
-  .pro { background: #10b981; color: #03150e; font-size: 11px; font-weight: bold; padding: 5px 9px; border-radius: 6px; text-decoration: none; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .title { font-weight: bold; font-size: 15px; color: #2dd4bf; letter-spacing: 0.5px; }
+  .pro {
+    background: #f59e0b; color: #111; font-size: 11px; font-weight: bold;
+    padding: 5px 9px; border-radius: 6px; text-decoration: none;
+  }
   .stats {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
-    background: #0a0612; padding: 8px; border-radius: 10px; margin-bottom: 10px;
-    text-align: center; border: 1px solid #2b154d;
+    background: #040b10; padding: 8px; border-radius: 10px; margin-bottom: 10px;
+    text-align: center; border: 1px solid #115e59;
   }
-  .lbl { font-size: 10px; opacity: 0.7; }
-  .val { font-size: 17px; font-weight: bold; color: #fff; }
+  .lbl { font-size: 9px; opacity: 0.7; letter-spacing: 0.5px; }
+  .val { font-size: 16px; font-weight: bold; color: #fff; margin-top: 2px; }
   canvas {
-    width: 100%; height: 260px; background: #06030a; border-radius: 12px;
-    border: 1px solid #2b154d; display: block; margin-bottom: 10px;
+    width: 100%; height: 270px; background: #020609; border-radius: 12px;
+    border: 1px solid #134e4a; display: block; margin-bottom: 10px;
   }
-  #status { text-align: center; font-size: 13px; font-weight: bold; color: #c084fc; min-height: 20px; margin-bottom: 10px; }
+  #status { text-align: center; font-size: 12px; font-weight: bold; color: #2dd4bf; min-height: 20px; margin-bottom: 10px; }
   .btns { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; }
   button {
     font-family: inherit; font-weight: bold; font-size: 16px; padding: 15px 10px;
     border: none; border-radius: 10px; cursor: pointer;
   }
-  #lockBtn { background: #a855f7; color: #fff; letter-spacing: 1px; }
+  #lockBtn {
+    background: linear-gradient(90deg, #14b8a6, #10b981); color: #021410;
+    letter-spacing: 1px; box-shadow: 0 4px 18px rgba(20, 184, 166, 0.35);
+  }
   #lockBtn:active { transform: scale(0.96); }
-  #shareBtn { background: #1f1235; color: #c084fc; border: 1px solid #a855f7; font-size: 14px; }
-  .sig { margin-top: 10px; text-align: right; font-size: 10px; color: #9c7ec2; }
-  .sig b { color: #c084fc; }
+  #shareBtn { background: #0d262b; color: #2dd4bf; border: 1px solid #14b8a6; font-size: 13px; }
 </style>
 </head>
 <body>
 <div id="rig">
   <div class="top">
-    <div class="title">⚡ NORTHERN INTERCEPT</div>
-    <a class="pro" href="https://paypal.me" target="_blank">DECODER PRO $5</a>
+    <div class="title">📡 ZSN // NORTHERN INTERCEPT</div>
+    <a class="pro" href="https://paypal.me" target="_blank">VIP RADAR $5</a>
   </div>
   <div class="stats">
-    <div><div class="lbl">LOCKS</div><div class="val" id="lvlEl">0</div></div>
-    <div><div class="lbl">PRECISION</div><div class="val" id="accEl">--</div></div>
-    <div><div class="lbl">BEST STREAK</div><div class="val" id="bestEl">0</div></div>
+    <div><div class="lbl">STREAK</div><div class="val" id="lvlEl">0</div></div>
+    <div><div class="lbl">CALLSIGN RANK</div><div class="val" id="rankEl" style="color:#2dd4bf;">ROOKIE</div></div>
+    <div><div class="lbl">RECORD</div><div class="val" id="bestEl">0</div></div>
   </div>
-  <canvas id="scope" width="400" height="260"></canvas>
-  <div id="status">TAP [LOCK SIGNAL] INSIDE THE NEON ARC</div>
+  <canvas id="scope" width="400" height="270"></canvas>
+  <div id="status">LOCK SIGNAL INSIDE THE AURORA ARC</div>
   <div class="btns">
     <button id="lockBtn">🎯 LOCK SIGNAL</button>
-    <button id="shareBtn">📲 CHALLENGE</button>
+    <button id="shareBtn">📲 FLEX SCORE</button>
   </div>
-  <div class="sig">MADE BY <b>BRYCE FLETT</b> // SANDY LAKE FN</div>
 </div>
 
 <script>
 const canvas = document.getElementById('scope'), ctx = canvas.getContext('2d');
-const lvlEl = document.getElementById('lvlEl'), accEl = document.getElementById('accEl'), bestEl = document.getElementById('bestEl'), statusEl = document.getElementById('status');
+const lvlEl = document.getElementById('lvlEl'), rankEl = document.getElementById('rankEl'), bestEl = document.getElementById('bestEl'), statusEl = document.getElementById('status');
 let best = Number(localStorage.getItem('interceptBest') || 0);
 bestEl.textContent = best;
+
+function getRank(s) {
+  if (s >= 12) return 'LEGEND';
+  if (s >= 8) return 'ACE';
+  if (s >= 4) return 'TRACKER';
+  return 'ROOKIE';
+}
+
+function speak(text) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.rate = 1.15; u.pitch = 0.85; u.volume = 0.7;
+    window.speechSynthesis.speak(u);
+  }
+}
 
 let actx = null;
 function ping(f, d, t = 'sine') {
@@ -80,7 +100,7 @@ function ping(f, d, t = 'sine') {
   o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + d);
 }
 
-let angle = 0, speed = 0.045, dir = 1, targetAngle = 1.5, arcSize = 0.55, streak = 0;
+let angle = 0, speed = 0.045, dir = 1, targetAngle = 1.5, arcSize = 0.55, streak = 0, pulse = 0;
 function nextTarget() {
   arcSize = Math.max(0.16, 0.58 - streak * 0.032);
   targetAngle = Math.random() * Math.PI * 2;
@@ -91,37 +111,55 @@ function nextTarget() {
 document.getElementById('lockBtn').onclick = () => {
   let diff = Math.abs(Math.atan2(Math.sin(angle - targetAngle), Math.cos(angle - targetAngle)));
   if (diff <= arcSize / 2) {
-    streak++;
+    streak++; pulse = 1;
     const ms = Math.max(1, Math.round(diff * 120));
-    accEl.textContent = `0.00${ms}s`;
     lvlEl.textContent = streak;
+    rankEl.textContent = getRank(streak);
     if (streak > best) { best = streak; localStorage.setItem('interceptBest', best); bestEl.textContent = best; }
     ping(550 + streak * 45, 0.16, 'triangle');
-    statusEl.style.color = '#10b981';
-    statusEl.textContent = `LOCKED! (${ms}ms OFFSET) — SPEED UP!`;
+    if (streak === 5) speak('Tracker rank unlocked');
+    if (streak === 10) speak('Sandy Lake Ace');
+    if (streak === 13) speak('Northern Legend');
+    statusEl.style.color = '#2dd4bf';
+    statusEl.textContent = `LOCKED (${ms}ms) // RANK: ${getRank(streak)}`;
     nextTarget();
   } else {
     ping(130, 0.35, 'sawtooth');
+    speak('Signal lost');
     statusEl.style.color = '#f43f5e';
-    statusEl.textContent = `SIGNAL LOST AT ${streak} LOCKS! TAP TO RETRY`;
-    streak = 0; lvlEl.textContent = 0; accEl.textContent = 'MISS';
+    statusEl.textContent = `LOST SIGNAL AT ${streak} (${getRank(streak)}) — RETRY`;
+    streak = 0; lvlEl.textContent = 0; rankEl.textContent = 'ROOKIE';
     nextTarget();
   }
 };
 
 document.getElementById('shareBtn').onclick = async () => {
-  const txt = `⚡ NORTHERN INTERCEPT (Made by Bryce Flett in Sandy Lake FN): I hit a ${best}-lock streak! Can your reflexes beat me?`;
-  if (navigator.share) navigator.share({ title: 'NORTHERN INTERCEPT', text: txt, url: window.location.href });
-  else { await navigator.clipboard.writeText(txt + ' ' + window.location.href); statusEl.textContent = 'CHALLENGE COPIED TO CLIPBOARD!'; }
+  const txt = `📡 NORTHERN INTERCEPT (Sandy Lake FN // Bryce Flett): Hit a ${best}-lock streak [${getRank(best)} RANK]! Can you beat me?`;
+  if (navigator.share) navigator.share({ title: 'NORTHERN INTERCEPT — Bryce Flett', text: txt, url: window.location.href });
+  else { await navigator.clipboard.writeText(txt + ' ' + window.location.href); statusEl.textContent = 'SCORE + RANK COPIED!'; }
 };
 
 function draw() {
-  ctx.clearRect(0, 0, 400, 260);
-  const cx = 200, cy = 130, r = 95;
+  ctx.clearRect(0, 0, 400, 270);
+  const cx = 200, cy = 135, r = 98;
   angle = (angle + speed * dir + Math.PI * 2) % (Math.PI * 2);
+  if (pulse > 0) pulse = Math.max(0, pulse - 0.04);
 
-  // Outer ring
-  ctx.strokeStyle = '#2b154d'; ctx.lineWidth = 14;
+  // Subtle radar crosshairs & range rings
+  ctx.strokeStyle = 'rgba(20, 184, 166, 0.14)'; ctx.lineWidth = 1;
+  [45, 72, 98].forEach(rad => { ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke(); });
+  ctx.beginPath(); ctx.moveTo(cx - 115, cy); ctx.lineTo(cx + 115, cy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx, cy - 115); ctx.lineTo(cx, cy + 115); ctx.stroke();
+
+  // Un-croppable center watermark inside the radar scope
+  ctx.fillStyle = 'rgba(45, 212, 191, 0.22)';
+  ctx.font = 'bold 10px Courier New'; ctx.textAlign = 'center';
+  ctx.fillText('ZSN // SANDY LAKE FN', cx, cy - 14);
+  ctx.fillText('BY BRYCE FLETT', cx, cy + 22);
+
+  // Outer ring + Aurora pulse
+  ctx.strokeStyle = pulse > 0 ? `rgba(45, 212, 191, ${0.25 + pulse * 0.5})` : '#0f2e33';
+  ctx.lineWidth = 14;
   ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
 
   // Target arc
@@ -129,7 +167,7 @@ function draw() {
   ctx.beginPath(); ctx.arc(cx, cy, r, targetAngle - arcSize / 2, targetAngle + arcSize / 2); ctx.stroke();
 
   // Sweeping needle
-  ctx.strokeStyle = '#f3e8ff'; ctx.lineWidth = 4;
+  ctx.strokeStyle = '#f0fdfa'; ctx.lineWidth = 4;
   ctx.beginPath(); ctx.moveTo(cx, cy);
   ctx.lineTo(cx + Math.cos(angle) * (r + 10), cy + Math.sin(angle) * (r + 10));
   ctx.stroke();

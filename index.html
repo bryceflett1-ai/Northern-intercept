@@ -52,7 +52,7 @@
 <body>
 <div id="rig">
   <div class="top">
-    <div class="title">📡 ZSN // NORTHERN INTERCEPT</div>
+    <div class="title">📡 ZSJ // NORTHERN INTERCEPT</div>
     <a class="pro" href="https://paypal.me" target="_blank">VIP RADAR $5</a>
   </div>
   <div class="stats">
@@ -129,28 +129,24 @@ document.getElementById('lockBtn').onclick = () => {
     if (streak > best) { best = streak; localStorage.setItem('interceptBest', best); bestEl.textContent = best; }
     ping(550 + streak * 45, 0.16, 'triangle');
 
-    if (streak === 1) triggerCallout('AYYY! GOOD START!', 'Ayyy, good start!');
-    else if (streak === 4) triggerCallout('SHARP EYE, EH!', 'Sharp eye, eh!');
-    else if (streak === 8) triggerCallout('EVER SICK BRO!', 'Ever sick bro!', '#f59e0b');
-    else if (streak === 12) triggerCallout('FOK! YOU\'RE DEADLY!!', 'Fawk, you\'re deadly!', '#10b981');
-    else if (streak > 12) triggerCallout('TOO DEADLY!!', 'Too deadly!', '#10b981');
-    else triggerCallout('DEADLY!', '');
+    if (streak === 8) triggerCallout('EVER SICK BRO!', 'Ever sick bro!', '#f59e0b');
+    else if (streak >= 12) triggerCallout('FOK, YOU\'RE DEADLY!', 'Fawk, you\'re deadly!', '#10b981');
 
     statusEl.style.color = '#2dd4bf';
     statusEl.textContent = `LOCKED (${ms}ms) // ${getRank(streak)}`;
     nextTarget();
   } else {
     ping(130, 0.35, 'sawtooth');
-    triggerCallout('HOLY, CHOKED IT!', 'Holy, choked it!', '#f43f5e');
+    triggerCallout('CHOKED IT!', 'Choked it!', '#f43f5e');
     statusEl.style.color = '#f43f5e';
-    statusEl.textContent = `CHOKED AT ${streak} (${getRank(streak)}) — RUN IT BACK`;
+    statusEl.textContent = `CHOKED IT AT ${streak} (${getRank(streak)}) — RUN IT BACK`;
     streak = 0; lvlEl.textContent = 0; rankEl.textContent = 'BUSH ROOKIE';
     nextTarget();
   }
 };
 
 document.getElementById('shareBtn').onclick = async () => {
-  const txt = `📡 NORTHERN INTERCEPT (Sandy Lake FN // Bryce Flett): Hit a ${best}-lock streak [${getRank(best)}]! Fok, try beat my score:`;
+  const txt = `📡 NORTHERN INTERCEPT (ZSJ Sandy Lake FN // Bryce Flett): Hit a ${best}-lock streak [${getRank(best)}]! Fok, try beat my score:`;
   if (navigator.share) navigator.share({ title: 'NORTHERN INTERCEPT — Bryce Flett', text: txt, url: window.location.href });
   else { await navigator.clipboard.writeText(txt + ' ' + window.location.href); statusEl.textContent = 'SCORE + RANK COPIED!'; }
 };
@@ -170,7 +166,7 @@ function draw() {
   // Un-croppable center watermark inside the radar scope
   ctx.fillStyle = 'rgba(45, 212, 191, 0.24)';
   ctx.font = 'bold 10px Courier New'; ctx.textAlign = 'center';
-  ctx.fillText('ZSN // SANDY LAKE FN', cx, cy - 16);
+  ctx.fillText('ZSJ // SANDY LAKE FN', cx, cy - 16);
   ctx.fillText('BY BRYCE FLETT', cx, cy + 24);
 
   // Outer ring + Aurora pulse
